@@ -1,0 +1,10 @@
+server:
+  mode: anarchy-1
+  prefix: "<#E7E7E7>[<white>%server%<#E7E7E7>] <white>"
+
+redis:
+  host: localhost
+  port: 6379
+  user: ""
+  password: "сайнес гпт кодер"
+  channel: reports

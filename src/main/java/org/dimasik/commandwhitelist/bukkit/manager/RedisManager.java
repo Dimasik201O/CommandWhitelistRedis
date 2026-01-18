@@ -85,13 +85,10 @@ public class RedisManager {
                             String sender = split[1];
                             String group = split[2];
                             String cmd = split[3];
-                            CWCommand.removeFromWhitelist(CommandWhitelistBukkit.getConfigCache(), cmd, group);
-                            if(CWCommand.addToWhitelist(CommandWhitelistBukkit.getConfigCache(), cmd, group)){
-                                if(CWCommand.addToWhitelist(CommandWhitelistBukkit.getConfigCache(), cmd, group))
-                                    publishMessage("msg " + sender + " " + getServerString() + String.format(CommandWhitelistBukkit.getConfigCache().prefix + CommandWhitelistBukkit.getConfigCache().removed_from_whitelist, cmd, group));
-                                else
-                                    publishMessage("msg " + sender + " " + getServerString() + String.format(CommandWhitelistBukkit.getConfigCache().prefix + CommandWhitelistBukkit.getConfigCache().group_doesnt_exist, group));
-                            }
+                            if(CWCommand.removeFromWhitelist(CommandWhitelistBukkit.getConfigCache(), cmd, group))
+                                publishMessage("msg " + sender + " " + getServerString() + String.format(CommandWhitelistBukkit.getConfigCache().prefix + CommandWhitelistBukkit.getConfigCache().removed_from_whitelist, cmd, group));
+                            else
+                                publishMessage("msg " + sender + " " + getServerString() + String.format(CommandWhitelistBukkit.getConfigCache().prefix + CommandWhitelistBukkit.getConfigCache().group_doesnt_exist, group));
                         }
                         case "msg" -> {
                             String[] split = message.split(" ", 3);
